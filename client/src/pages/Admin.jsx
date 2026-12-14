@@ -266,9 +266,17 @@ function HomepageCms({ data, toast }) {
       {field('Hero eyebrow', 'heroEyebrow')}
       {field('Hero title (line break = new line)', 'heroTitle', 2)}
       {field('Hero text', 'heroText', 3)}
-      <div><label className="label">Hero image</label>
-        <select className="input" value={form.heroImage} onChange={(e) => setForm({ ...form, heroImage: e.target.value })}>
-          {IMAGES.map((src) => <option key={src} value={src}>{src.replace('/images/', '')}</option>)}</select></div>
+      <div><label className="label">Hero image — tap a picture to choose it</label>
+        <img src={form.heroImage} alt="Current hero" className="mb-3 aspect-[16/9] w-full max-w-md object-cover" />
+        <div className="grid max-w-2xl grid-cols-4 gap-2 sm:grid-cols-6">
+          {IMAGES.map((src) => (
+            <button type="button" key={src} onClick={() => setForm({ ...form, heroImage: src })}
+              className={`overflow-hidden outline-offset-2 ${form.heroImage === src ? 'outline outline-2 outline-forest' : ''}`}
+              aria-label={`Use ${src.replace('/images/', '')} as hero image`}>
+              <img src={src} alt="" loading="lazy" className="aspect-square w-full object-cover" />
+            </button>))}
+        </div>
+        <p className="mt-2 text-sm text-ink/55">Selected picture shows above. Press “Save homepage” to apply it on the storefront.</p></div>
       {field('Story title', 'storyTitle')}
       {field('Story text', 'storyText', 4)}
       <button className="btn-forest w-fit">Save homepage</button>

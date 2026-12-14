@@ -64,9 +64,9 @@ export default function Home() {
           text="Eleven collections, from monsoon balsam to ready potted plants." />
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
           {categories.map((c, i) => (
-            <Reveal key={c.slug} delay={(i % 4) * 0.06} className={i === 0 || i === 8 ? 'col-span-2' : ''}>
-              <Link to={`/shop?category=${c.slug}`} className="img-zoom group relative block overflow-hidden">
-                <img src={c.image} alt={c.name} loading="lazy" className={`w-full object-cover ${i === 0 || i === 8 ? 'aspect-[2/1]' : 'aspect-[4/5]'}`} />
+            <Reveal key={c.slug} delay={(i % 4) * 0.06} className="h-full">
+              <Link to={`/shop?category=${c.slug}`} className="img-zoom group relative block h-full overflow-hidden">
+                <img src={c.image} alt={c.name} loading="lazy" className="aspect-[4/5] w-full object-cover" />
                 <span className="absolute inset-x-0 bottom-0 bg-forest/85 px-4 py-3 text-ivory backdrop-blur-sm">
                   <span className="font-serif text-base sm:text-lg">{c.name}</span>
                   <span className="hidden text-xs text-ivory/70 sm:block">{c.blurb}</span>
