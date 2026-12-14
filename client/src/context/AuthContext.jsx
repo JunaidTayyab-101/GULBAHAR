@@ -22,15 +22,18 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     if (isSupabaseConfigured) {
-      supabase.auth.getSession().then(({ data }) => {
-        const u = data.session?.user
-        setUser(u ? { id: u.id, email: u.email, name: u.user_metadata?.name || u.email } : null)
+      const applyUser = async (u) => {
+        if (!u) { setUser(null); setLoading(false); return }
+        let role = null
+        try {
+          const { data: profile } = await supabase.from('profiles').select('role, full_name').eq('id', u.id).maybeSingle()
+          role = profile?.role || null
+        } catch { /* role stays null */ }
+        setUser({ id: u.id, email: u.email, name: u.user_metadata?.name || u.email, role })
         setLoading(false)
-      })
-      const { data: sub } = supabase.auth.onAuthStateChange((_e, session) => {
-        const u = session?.user
-        setUser(u ? { id: u.id, email: u.email, name: u.user_metadata?.name || u.email } : null)
-      })
+      }
+      supabase.auth.getSession().then(({ data }) => applyUser(data.session?.user))
+      const { data: sub } = supabase.auth.onAuthStateChange((_e, session) => applyUser(session?.user))
       return () => sub.subscription.unsubscribe()
     }
     try {

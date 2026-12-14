@@ -24,7 +24,7 @@ export default function Admin() {
   const data = useData()
   const { toast } = useToast()
   const [tab, setTab] = useState('Dashboard')
-  const role = user ? data.team.find((t) => t.email === user.email.toLowerCase())?.role : null
+  const role = user ? (user.role && user.role !== 'customer' ? user.role : data.team.find((t) => t.email === user.email.toLowerCase())?.role) : null
 
   if (!user) return (
     <main className="mx-auto max-w-4xl px-4 py-14 sm:px-6">
