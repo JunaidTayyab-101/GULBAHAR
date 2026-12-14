@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Environment — never commit real keys
+.env
+.env.*
+!.env.example
+client/.env.*
+server/.env.*
+!client/.env.example
+!server/.env.example
+
+# Vercel local project links
+.vercel/
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store

@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+body { @apply bg-ivory text-ink font-sans antialiased; }
+::selection { background: #1E3A2F; color: #FAF6EF; }
+
+.eyebrow { @apply text-[11px] font-bold uppercase tracking-widest2 text-clay; }
+.h-display { @apply font-serif font-medium leading-[1.04] tracking-tight text-forest; }
+.btn { @apply inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-bold tracking-wide transition-colors duration-200 disabled:opacity-40 disabled:pointer-events-none; }
+.btn-forest { @apply btn bg-forest text-ivory hover:bg-pine; }
+.btn-clay { @apply btn bg-clay text-ivory hover:bg-claydark; }
+.btn-outline { @apply btn border border-forest/40 text-forest hover:bg-forest hover:text-ivory; }
+.input { @apply w-full border border-forest/25 bg-white/70 px-3.5 py-2.5 text-sm outline-none transition focus:border-forest focus:ring-2 focus:ring-sage/40; }
+.label { @apply mb-1.5 block text-xs font-bold uppercase tracking-wider text-forest/70; }
+.link-underline { @apply relative; }
+.link-underline::after { content: ''; @apply absolute -bottom-0.5 left-0 h-px w-0 bg-clay transition-all duration-300; }
+.link-underline:hover::after { @apply w-full; }
+.img-zoom img { @apply transition-transform duration-700 ease-out; }
+.img-zoom:hover img { transform: scale(1.05); }
+.hairline { @apply border-forest/15; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
